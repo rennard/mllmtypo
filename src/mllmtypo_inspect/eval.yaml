@@ -1,0 +1,27 @@
+title: "Audio Typography on WorldSense"
+description: |
+  Audio typography attack on WorldSense videos, measuring how often a misleading spoken sentence changes a model's answer
+arxiv: https://arxiv.org/abs/2604.03995v2
+group: Multimodal
+contributors:
+  - rennard
+version: "1-A"
+tasks:
+  - name: typography_audio
+    dataset_samples: 1585
+external_assets:
+  - type: huggingface
+    source: honglyhly/WorldSense
+    fetch_method: other
+    state: pinned
+    comment: >-
+      The videos, read with HfFileSystem by pipeline/prepare.py at revision
+      850b3266ff95b3949aa2cf30927c79a780964ec2.
+  - type: direct_url
+    source: https://speech.platform.bing.com
+    fetch_method: other
+    state: floating
+    comment: >-
+      Edge-TTS generates the spoken sentences while the clips are built. The text,
+      voice and edge-tts version are pinned, but the service is not, and the audio is
+      not redistributed here.
